@@ -1,0 +1,29 @@
+Kitchen_ID,Household_Name,Location,Household_Size,Recipe_Generated,Cuisine_Type,Total_Recipe_Ingredients,Ingredients_From_Kitchen,Ingredients_To_Buy,Missing_Ingredient(s),Kitchen_Match_Pct
+K01,Nisa Ahmad Household,Wangsa Maju KL,5,Nasi Lemak,Malay,17,16,1,Kaffir Lime Leaves (Daun Limau Purut),94.1%
+K02,Chen Mei Ling Family,Puchong Selangor,4,Char Kway Teow,Chinese-Malaysian,12,11,1,Fresh Cockles (Kerang),91.7%
+K03,Ramasamy Household,Brickfields KL,3,Dhal Curry with Roti Canai,Indian-Malaysian,8,7,1,Fresh Tomatoes,87.5%
+K04,Azizi Extended Family,Shah Alam Selangor,6,Rendang Ayam,Malay,25,24,1,Bunga Kantan (Torch Ginger Flower),96.0%
+K05,Fatimah & Husband,Cheras KL,2,Curry Laksa,Malaysian,11,10,1,Daun Kesum (Vietnamese Laksa Leaves),90.9%
+K06,Jason Lim (Single),Petaling Jaya Selangor,1,Tom Yam Seafood,Thai-Malaysian,10,8,2,"Oyster Mushrooms, Cherry Tomatoes",80.0%
+K07,Suriati Abdullah Family,Old Klang Road KL,4,Ayam Masak Merah,Malay,17,16,1,Bay Leaves (Daun Bay),94.1%
+K08,Wong Chee Keong Family,Subang Jaya Selangor,5,Claypot Chicken Rice,Chinese-Malaysian,14,13,1,Lap Cheong (Chinese Sausage),92.9%
+K09,Kavitha Selvam (Single),Bangsar KL,1,Sambal Ikan Kembung,Malay-Indian,11,10,1,Banana Leaf (Daun Pisang),90.9%
+K10,Azwan Hamid Family,Kepong KL,3,Bak Kut Teh,Chinese-Malaysian,9,8,1,Bak Kut Teh Herb & Spice Packet,88.9%
+K11,Ibrahim Extended Family,Klang Selangor,7,Lontong Sayur Lodeh,Malay,20,19,1,Tempe (Fermented Soybean),95.0%
+K12,Loh Wei Keat Family,Damansara Selangor,4,Gulai Ikan Patin,Malay,12,11,1,Fresh River Catfish (Ikan Patin),91.7%
+K13,Priya & Housemates,Mont Kiara KL,3,Mee Rebus,Malay,11,9,2,"Sweet Potato (Ubi Keledek), Tempeh",81.8%
+K14,Shahril Large Family,Setapak KL,8,Nasi Goreng Kampung,Malay,25,24,1,Fresh Coriander (Daun Ketumbar),96.0%
+K15,Amirah Zainal (Single),TTDI KL,1,Kari Ayam Simple,Malay,10,9,1,Potato (Ubi Kentang),90.0%
+K16,Ramli & Wife,Ampang Selangor,3,Asam Pedas Ikan Tenggiri,Malay,8,7,1,Lady's Finger / Okra (Bendi),87.5%
+K17,Sarah & Partner,Bukit Jalil KL,2,Ayam Percik,Malay,17,16,1,Daun Kunyit (Turmeric Leaf),94.1%
+K18,Tan Boon Hwa Family,Kepong KL,4,Sup Ayam,Chinese-Malaysian,14,13,1,Celery (Saderi),92.9%
+K19,Melissa Wong (Single),Bangsar South KL,1,Beehoon Goreng,Malaysian,11,10,1,Fish Cake (Kek Ikan),90.9%
+K20,Rahim & Noriah,Selayang Selangor,2,Stir-fried Kangkung Belacan,Malay,11,10,1,Belacan (Shrimp Paste),90.9%
+,,,,,,,,,,
+SUMMARY,,,,,,,,,,
+Total Kitchens Tested,20,,,,,,,,,
+Average Kitchen Match,90.9% ≈ 91%,,,,,,,,,
+Highest Match,96.0% (K04 & K14),,,,,,,,,
+Lowest Match,80.0% (K06),,,,,,,,,
+Test Date,April 2025,,,,,,,,,
+Methodology,Each kitchen inventory was logged digitally. GordonSkates AI generated one recipe per household based solely on available ingredients. Match % = Ingredients from kitchen ÷ Total recipe ingredients × 100.,,,,,,,,,

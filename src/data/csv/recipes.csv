@@ -1,0 +1,7 @@
+id,name,cook_time_min,match_percent,ai_generated,calories,protein_g,carbs_g,fat_g,meal_type,difficulty,servings,image_url,missing_ingredients
+1,Garlic Chicken & Spinach Rice Bowl,25,94,true,620,52,61,14,Lunch/Dinner,Intermediate,1,https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400,
+2,Sweet Potato & Egg Scramble,20,100,true,480,28,44,18,Breakfast/Lunch,Beginner,1,https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400,
+3,Greek Yoghurt Protein Bowl,5,100,false,340,34,28,8,Breakfast,Beginner,1,https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=400,"Berries,Honey"
+4,Tuna Rice Bowl,15,95,true,510,45,55,10,Lunch/Dinner,Beginner,1,https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400,
+5,Oat Porridge with Eggs,12,100,false,420,30,52,12,Breakfast,Beginner,1,https://images.unsplash.com/photo-1588137378633-dea1336ce1e2?w=400,
+6,Garlic Chicken Sweet Potato Mash,35,90,true,580,48,40,16,Dinner,Intermediate,2,https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=400,

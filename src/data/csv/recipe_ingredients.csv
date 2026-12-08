@@ -1,0 +1,26 @@
+id,recipe_id,recipe_name,ingredient_name,quantity,unit,in_kitchen,category
+1,1,Garlic Chicken & Spinach Rice Bowl,Chicken Breast,200,g,true,Protein
+2,1,Garlic Chicken & Spinach Rice Bowl,Brown Rice,80,g,true,Carbs
+3,1,Garlic Chicken & Spinach Rice Bowl,Spinach,60,g,true,Vegetables
+4,1,Garlic Chicken & Spinach Rice Bowl,Garlic,2,cloves,true,Flavour
+5,1,Garlic Chicken & Spinach Rice Bowl,Olive Oil,1,tbsp,true,Fats
+6,2,Sweet Potato & Egg Scramble,Sweet Potato,1,medium,true,Carbs
+7,2,Sweet Potato & Egg Scramble,Eggs,3,pcs,true,Protein
+8,2,Sweet Potato & Egg Scramble,Spinach,30,g,true,Vegetables
+9,2,Sweet Potato & Egg Scramble,Olive Oil,1,tbsp,true,Fats
+10,3,Greek Yoghurt Protein Bowl,Greek Yoghurt,200,g,true,Dairy
+11,3,Greek Yoghurt Protein Bowl,Eggs,2,pcs,true,Protein
+12,3,Greek Yoghurt Protein Bowl,Berries,50,g,false,Fruit
+13,3,Greek Yoghurt Protein Bowl,Honey,1,tsp,false,Sweetener
+14,4,Tuna Rice Bowl,Canned Tuna,1,can,true,Protein
+15,4,Tuna Rice Bowl,Brown Rice,80,g,true,Carbs
+16,4,Tuna Rice Bowl,Garlic,1,clove,true,Flavour
+17,4,Tuna Rice Bowl,Olive Oil,1,tsp,true,Fats
+18,5,Oat Porridge with Eggs,Oats,80,g,true,Carbs
+19,5,Oat Porridge with Eggs,Eggs,2,pcs,true,Protein
+20,5,Oat Porridge with Eggs,Milk,150,ml,true,Dairy
+21,6,Garlic Chicken Sweet Potato Mash,Chicken Breast,300,g,true,Protein
+22,6,Garlic Chicken Sweet Potato Mash,Sweet Potato,2,medium,true,Carbs
+23,6,Garlic Chicken Sweet Potato Mash,Garlic,3,cloves,true,Flavour
+24,6,Garlic Chicken Sweet Potato Mash,Olive Oil,2,tbsp,true,Fats
+25,6,Garlic Chicken Sweet Potato Mash,Milk,50,ml,true,Dairy

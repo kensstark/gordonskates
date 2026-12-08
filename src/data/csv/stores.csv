@@ -1,0 +1,8 @@
+id,name,logo_emoji,brand_color_hex,distance_km,rating,active_deals_count,address,area,city,opening_hours,website
+1,Village Grocer,🟢,#2D7A3A,0.3,4.5,8,Bangsar Shopping Centre,Bangsar,Kuala Lumpur,8am–10pm,villagegrocer.com
+2,Jaya Grocer,🔴,#C0392B,0.8,4.4,5,Mid Valley Megamall,Mid Valley,Kuala Lumpur,10am–10pm,jayagrocer.com
+3,NSK,🔵,#1A4FA8,1.2,4.1,6,Jalan Klang Lama,Cheras,Kuala Lumpur,8am–10pm,nsk.com.my
+4,Cold Storage,🟡,#F4C430,2.1,4.3,4,The Gardens Mall,Mid Valley,Kuala Lumpur,10am–10pm,coldstorage.com.my
+5,Giant,🟠,#E65C00,3.5,3.9,12,Kelana Jaya,Petaling Jaya,Selangor,8am–11pm,giant.com.my
+6,Mydin,⚪,#4A4A4A,4.0,3.8,15,Subang Jaya,Subang,Selangor,9am–10pm,mydin.com.my
+7,Lotus's,🟣,#6A1F8A,2.8,4.0,9,Cheras Selatan,Cheras,Kuala Lumpur,8am–11pm,lotuss.com.my

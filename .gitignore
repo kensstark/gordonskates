@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+
+# Environment and secrets: never commit real keys
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/functions/.env
+
+# Capacitor / iOS generated
+ios/App/Pods/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/output/
+ios/DerivedData/
+**/xcuserdata/
+*.xcuserstate
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,11 @@
+id,store_id,store_name,product_name,category,deal_price_rm,original_price_rm,discount_pct,relevance_tag,nutrition_score,expires_in_days,image_url,in_stock,unit_size
+1,1,Village Grocer,Free Range Eggs 10pk,Protein,8.90,13.90,36,Low in your kitchen,High Protein,2,https://images.unsplash.com/photo-1587486913049-53fc88980cfc?w=300,true,10 pack
+2,3,NSK,Chicken Breast 1kg,Protein,15.90,22.90,31,Matches tonight's recipe,High Protein,3,https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=300,true,1 kg
+3,2,Jaya Grocer,Baby Spinach 150g,Vegetables,4.90,7.90,38,Expiring soon in your kitchen,High Iron,0,https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300,true,150 g
+4,1,Village Grocer,Greek Yoghurt 500g,Dairy,13.90,19.90,30,Matches your protein goal,High Protein,5,https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300,true,500 g
+5,3,NSK,Brown Rice 2kg,Carbs,9.90,14.90,34,Pantry staple on sale,High Fibre,7,https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=300,true,2 kg
+6,2,Jaya Grocer,Salmon Fillet 300g,Protein,18.90,28.90,35,Great for your goals,High Omega-3,3,https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=300,true,300 g
+7,4,Cold Storage,Mixed Berries 200g,Fruit,12.90,18.90,32,Pairs with your yoghurt,Antioxidant-Rich,4,https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300,true,200 g
+8,5,Giant,Sweet Potato 1kg,Carbs,4.50,7.90,43,Matches your kitchen,High Fibre,5,https://images.unsplash.com/photo-1596097635092-95043a195773?w=300,true,1 kg
+9,6,Mydin,Canned Tuna 3pk,Protein,8.90,13.90,36,Budget-friendly protein,High Protein,14,https://images.unsplash.com/photo-1599599810694-b5b37304c041?w=300,true,3 x 185g
+10,1,Village Grocer,Oat Milk 1L,Dairy Alt,7.90,11.90,34,Trending in your area,Low Calorie,10,https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300,true,1 L

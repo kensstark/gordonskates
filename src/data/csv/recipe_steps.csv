@@ -1,0 +1,28 @@
+id,recipe_id,recipe_name,step_number,instruction
+1,1,Garlic Chicken & Spinach Rice Bowl,1,Season chicken breast with garlic salt and pepper.
+2,1,Garlic Chicken & Spinach Rice Bowl,2,Heat olive oil in a pan over medium-high heat.
+3,1,Garlic Chicken & Spinach Rice Bowl,3,Cook chicken 6–7 minutes each side until golden.
+4,1,Garlic Chicken & Spinach Rice Bowl,4,Meanwhile cook brown rice per packet instructions.
+5,1,Garlic Chicken & Spinach Rice Bowl,5,Wilt spinach in the same pan for 2 minutes.
+6,1,Garlic Chicken & Spinach Rice Bowl,6,Slice chicken and serve over rice with spinach.
+7,2,Sweet Potato & Egg Scramble,1,Dice sweet potato into 1cm cubes.
+8,2,Sweet Potato & Egg Scramble,2,Fry in olive oil on medium heat for 12 minutes until tender.
+9,2,Sweet Potato & Egg Scramble,3,Push to side of pan and scramble eggs.
+10,2,Sweet Potato & Egg Scramble,4,Fold in spinach until wilted.
+11,2,Sweet Potato & Egg Scramble,5,Season and serve immediately.
+12,3,Greek Yoghurt Protein Bowl,1,Spoon Greek yoghurt into a bowl.
+13,3,Greek Yoghurt Protein Bowl,2,Top with boiled eggs (sliced).
+14,3,Greek Yoghurt Protein Bowl,3,Add berries and a drizzle of honey.
+15,4,Tuna Rice Bowl,1,Cook brown rice per packet instructions.
+16,4,Tuna Rice Bowl,2,Drain and flake canned tuna into a bowl.
+17,4,Tuna Rice Bowl,3,Mix tuna with a drizzle of olive oil and minced garlic.
+18,4,Tuna Rice Bowl,4,Serve tuna mix over warm rice. Season with salt and pepper.
+19,5,Oat Porridge with Eggs,1,Bring milk to a gentle simmer in a small saucepan.
+20,5,Oat Porridge with Eggs,2,Stir in oats and cook for 5 minutes until creamy.
+21,5,Oat Porridge with Eggs,3,Meanwhile boil or poach eggs to your liking.
+22,5,Oat Porridge with Eggs,4,Serve porridge topped with eggs and a pinch of salt.
+23,6,Garlic Chicken Sweet Potato Mash,1,Peel and chop sweet potatoes then boil for 15 minutes.
+24,6,Garlic Chicken Sweet Potato Mash,2,Season chicken breasts and pan-fry in olive oil for 8 minutes each side.
+25,6,Garlic Chicken Sweet Potato Mash,3,Sauté minced garlic in the same pan for 1 minute.
+26,6,Garlic Chicken Sweet Potato Mash,4,Drain sweet potatoes and mash with milk olive oil and garlic.
+27,6,Garlic Chicken Sweet Potato Mash,5,Slice chicken and serve on top of the mash.

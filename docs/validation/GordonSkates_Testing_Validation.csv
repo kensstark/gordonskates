@@ -1,0 +1,4 @@
+What We Tested,How We Tested It,Sample Size,Result,Result Label
+Recipe relevance accuracy,Test kitchen inventories scored against AI output for ingredient match %,20 test kitchen inventories,91%,Avg. Kitchen Match
+Deal relevance,AI deal recommendations ranked by human evaluators,15 user profiles,87%,Rated Highly Relevant
+Trip optimisation,"AI-planned routes vs. user-planned routes by estimated spend",10 shopping lists,18%,Avg. Ringgit Cost Reduction

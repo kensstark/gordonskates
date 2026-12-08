@@ -1,0 +1,13 @@
+id,scan_location,item_id,name,quantity,unit,category,icon_emoji,confidence_pct
+1,fridge,eggs,Eggs,8,pcs,Protein,🥚,97
+2,fridge,chicken,Chicken Breast,600,g,Protein,🍗,92
+3,fridge,spinach,Spinach,1,half bag,Vegetables,🥬,95
+4,fridge,yoghurt,Greek Yoghurt,400,g,Dairy,🥛,88
+5,fridge,milk,Milk,1,L,Dairy,🥛,99
+6,fridge,cheese,Cheddar Cheese,200,g,Dairy,🧀,90
+7,pantry,rice,Brown Rice,1,full bag,Carbs,🌾,96
+8,pantry,oil,Olive Oil,1,half bottle,Fats,🫒,91
+9,pantry,garlic,Garlic,3,cloves,Flavour,🧄,85
+10,pantry,sweetpotato,Sweet Potato,2,medium,Carbs,🍠,89
+11,pantry,oats,Oats,500,g,Carbs,🌾,94
+12,pantry,tuna,Canned Tuna,2,cans,Protein,🐟,98
