@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check:functions": "deno check supabase/functions/*/index.ts",
+    "check:functions": "cd supabase/functions && deno check */index.ts",
     "preview": "vite preview",
     "ios": "vite build && cap sync ios"
   },
