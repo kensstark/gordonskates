@@ -1,146 +1,101 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Search, SlidersHorizontal, Navigation, ShoppingBag } from 'lucide-react'
-import StatusBar from '../components/StatusBar'
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Clock, ShoppingBag, Sparkles } from 'lucide-react'
 import BottomNav from '../components/BottomNav'
-import RecipeCard from '../components/RecipeCard'
-import { recipes, shoppingList } from '../services/db'
+import { Button, EmptyState, ErrorBanner, Header } from '../components/ui'
+import { useData } from '../context/DataContext'
+import { useAuth } from '../context/AuthContext'
+import { recipes } from '../data/recipes'
+import { rankRecipes } from '../lib/pantry'
+import { addShopping, suggestMeals } from '../services/api'
 
-const collections = ['All', 'Uni Meal Prep', 'High Protein', '+ Collection']
+function MatchBadge({ percent }) {
+  const tone = percent >= 80 ? 'bg-gs-green/10 text-gs-green' : percent >= 50 ? 'bg-gs-orange-pale text-gs-brown' : 'bg-cream-dark text-gs-gray'
+  return <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${tone}`}>{percent}% in your kitchen</span>
+}
 
 export default function Recipes() {
-  const [tab, setTab] = useState('recipes')
+  const navigate = useNavigate()
+  const { pantry } = useData()
+  const { isLocalMode } = useAuth()
+  const ranked = useMemo(() => rankRecipes(recipes, pantry), [pantry])
+  const [ideas, setIdeas] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+  const [added, setAdded] = useState({})
 
-  const total = shoppingList.reduce((acc, store) =>
-    acc + store.items.reduce((s, i) => s + (i.checked ? 0 : i.price), 0), 0
-  )
+  const getIdeas = async () => {
+    setLoading(true); setError(null)
+    try { setIdeas(await suggestMeals()) } catch (e) { setError(e.message) } finally { setLoading(false) }
+  }
+
+  const addMissing = async (idea, i) => {
+    try {
+      await addShopping(idea.missing.map((name) => ({ name, for_recipe: idea.name })))
+      setAdded((a) => ({ ...a, [i]: true }))
+    } catch (e) { setError(e.message) }
+  }
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="min-h-screen bg-cream pb-24"
-    >
-      <StatusBar />
+    <main className="pb-28">
+      <Header title="Cook with what you have" back={false}
+        right={<button onClick={() => navigate('/shopping')} aria-label="Shopping list" className="rounded-full bg-gs-card p-2.5"><ShoppingBag size={18} /></button>} />
+      <div className="space-y-5 px-5">
+        <section className="rounded-3xl bg-gs-brown p-5 text-white">
+          <div className="mb-1 flex items-center gap-2"><Sparkles size={18} aria-hidden /><h2 className="font-semibold">Ideas from Gordon</h2></div>
+          <p className="mb-4 text-sm text-white/80">Three meals built around what's in your kitchen, using what expires first.</p>
+          <Button onClick={getIdeas} loading={loading} disabled={isLocalMode || pantry.length === 0} className="w-full">
+            {ideas ? 'Get new ideas' : 'Suggest meals'}
+          </Button>
+          {isLocalMode && <p className="mt-2 text-xs text-white/70">Needs an account.</p>}
+          {!isLocalMode && pantry.length === 0 && <p className="mt-2 text-xs text-white/70">Add a few items to your kitchen first.</p>}
+        </section>
+        <ErrorBanner error={error} />
 
-      {/* Header */}
-      <div className="px-5 mb-5">
-        <div className="flex items-center justify-between mb-1">
-          <h1 className="font-serif text-3xl text-gs-brown">Cookbook</h1>
-        </div>
-        <p className="text-gs-gray text-sm">Your recipes & shopping list</p>
-      </div>
-
-      {/* Segmented Control */}
-      <div className="px-5 mb-5">
-        <div className="flex bg-cream-dark rounded-full p-1">
-          {['recipes', 'shopping'].map(t => (
-            <button
-              key={t}
-              onClick={() => setTab(t)}
-              className={`flex-1 py-2.5 rounded-full text-sm font-semibold transition-all ${
-                tab === t ? 'bg-white text-gs-brown shadow-sm' : 'text-gs-gray'
-              }`}
-            >
-              {t === 'recipes' ? 'Recipes' : 'Shopping List'}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {tab === 'recipes' ? (
-        <div className="px-5 space-y-4">
-          {/* Collection chips */}
-          <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1">
-            {collections.map((c, i) => (
-              <button key={c} className={`flex-shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold ${
-                i === 0 ? 'bg-gs-brown text-white' : 'bg-gs-card text-gs-gray'
-              }`}>
-                {c}
-              </button>
-            ))}
-          </div>
-
-          {/* Search */}
-          <div className="flex items-center gap-3 bg-cream-dark rounded-2xl px-4 py-3">
-            <Search size={16} className="text-gs-gray flex-shrink-0" />
-            <input placeholder="Search recipes..." className="flex-1 bg-transparent outline-none text-sm text-gs-brown placeholder-gs-gray" />
-            <SlidersHorizontal size={16} className="text-gs-gray flex-shrink-0" />
-          </div>
-
-          {/* Recipe list */}
-          <div className="space-y-3">
-            {recipes.map(recipe => (
-              <RecipeCard key={recipe.id} recipe={recipe} showMenu />
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div className="px-5">
-          {shoppingList.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 gap-4">
-              <ShoppingBag size={48} className="text-gs-gray-light" />
-              <p className="text-gs-gray text-sm text-center">Add ingredients and we'll find the best deals</p>
-              <button className="bg-gs-brown-mid text-white font-semibold rounded-full px-6 py-3 text-sm">
-                Find Best Deals
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {shoppingList.map(storeGroup => {
-                const groupTotal = storeGroup.items.reduce((s, i) => s + i.price, 0)
-                const unchecked = storeGroup.items.filter(i => !i.checked).length
-                return (
-                  <div key={storeGroup.store}>
-                    <div
-                      className="flex items-center justify-between py-2 mb-2 border-l-4 pl-3"
-                      style={{ borderColor: storeGroup.storeColor }}
-                    >
-                      <div>
-                        <p className="text-sm font-semibold text-gs-brown">{storeGroup.store}</p>
-                        <p className="text-xs text-gs-gray">{unchecked} items · RM{groupTotal.toFixed(2)}</p>
-                      </div>
-                      <button className="flex items-center gap-1 text-xs text-gs-orange font-semibold">
-                        <Navigation size={12} />
-                        Directions
-                      </button>
-                    </div>
-                    <div className="space-y-2">
-                      {storeGroup.items.map(item => (
-                        <div key={item.id} className="flex items-center gap-3 bg-cream-dark rounded-2xl px-4 py-3">
-                          <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                            item.checked ? 'border-gs-green bg-gs-green' : 'border-gs-gray-light'
-                          }`}>
-                            {item.checked && <span className="text-white text-[10px]">✓</span>}
-                          </div>
-                          <div className="flex-1">
-                            <p className={`text-sm font-semibold ${item.checked ? 'line-through text-gs-gray' : 'text-gs-brown'}`}>{item.name}</p>
-                            <p className="text-xs text-gs-gray">For: {item.forRecipe}</p>
-                          </div>
-                          <span className="text-sm font-semibold text-gs-brown">RM{item.price.toFixed(2)}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )
-              })}
-
-              {/* Bottom summary */}
-              <div className="bg-gs-card rounded-3xl p-4 flex items-center justify-between mt-4">
-                <div>
-                  <p className="text-xs text-gs-gray">Total across all stores</p>
-                  <p className="text-xl font-bold text-gs-brown">RM{total.toFixed(2)}</p>
+        {ideas?.map((idea, i) => (
+          <details key={i} className="rounded-3xl bg-white p-4 shadow-sm">
+            <summary className="cursor-pointer list-none">
+              <p className="font-semibold">{idea.name}</p>
+              <p className="mt-1 text-sm text-gs-gray">{idea.description}</p>
+              <p className="mt-2 text-xs text-gs-gray">{idea.cookTimeMin ? `${idea.cookTimeMin} min · ` : ''}Uses {idea.uses.length} of your items{idea.missing.length ? ` · ${idea.missing.length} to buy` : ''}</p>
+            </summary>
+            <div className="mt-3 space-y-3 text-sm">
+              {idea.missing.length > 0 && (
+                <div className="flex items-center justify-between gap-2 rounded-2xl bg-gs-card p-3">
+                  <p>Need: {idea.missing.join(', ')}</p>
+                  <Button variant="secondary" className="shrink-0 bg-white px-3 py-2 text-xs" disabled={added[i]} onClick={() => addMissing(idea, i)}>
+                    {added[i] ? 'Added' : 'Add to list'}
+                  </Button>
                 </div>
-                <button className="bg-gs-orange text-white text-sm font-semibold rounded-full px-4 py-2 flex items-center gap-1">
-                  ✨ Optimise trip
-                </button>
-              </div>
+              )}
+              <ol className="list-decimal space-y-1.5 pl-5">{idea.steps.map((s, j) => <li key={j}>{s}</li>)}</ol>
+              <p className="text-xs text-gs-gray">AI-generated. Check allergens and cook meat, fish and eggs thoroughly.</p>
             </div>
-          )}
-        </div>
-      )}
+          </details>
+        ))}
 
-      <BottomNav activeTab="recipes" />
-    </motion.div>
+        <section>
+          <h2 className="mb-3 font-serif text-2xl">Recipe library</h2>
+          {recipes.length === 0 ? <EmptyState title="No recipes yet" /> : (
+            <ul className="space-y-3">
+              {ranked.map(({ recipe, match }) => (
+                <li key={recipe.id}>
+                  <button onClick={() => navigate(`/recipe/${recipe.id}`)} className="flex w-full items-center gap-3 rounded-3xl bg-white p-3 text-left shadow-sm">
+                    <img src={recipe.image} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-2xl object-cover" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-semibold">{recipe.name}</span>
+                      <span className="mb-1 flex items-center gap-1 text-xs text-gs-gray"><Clock size={12} aria-hidden /> {recipe.cookTimeMin} min · {recipe.difficulty}</span>
+                      <MatchBadge percent={match.percent} />
+                      {match.usesSoon.length > 0 && <span className="ml-1 text-[11px] font-semibold text-gs-orange">uses {match.usesSoon[0]}</span>}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+      <BottomNav />
+    </main>
   )
 }

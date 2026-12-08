@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'coverage', 'ios', 'supabase/functions/**/*.ts']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -17,5 +17,12 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      'react-refresh/only-export-components': ['error', { allowExportNames: ['useAuth', 'useData', 'inputClass'] }],
+    },
+  },
+  {
+    files: ['**/*.test.{js,jsx}', 'vite.config.js', 'vitest.config.js'],
+    languageOptions: { globals: { ...globals.node } },
   },
 ])

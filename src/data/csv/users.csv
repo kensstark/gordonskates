@@ -1,4 +1,0 @@
-id,name,email,dob,gender,height_ft,height_in,weight_lbs,unit,activity_level,cooking_skill,household_size,weekly_budget_rm,shopping_frequency,calorie_target,protein_target_g,preferred_stores,goals
-1,Sample User 1,,1998-01-15,Male,5,8,165,imperial,Very Active,Intermediate,2,RM150–RM200,Weekly,2800,180,"Village Grocer,Jaya Grocer,NSK","Gain Muscle,Increase Energy"
-2,Sample User 2,,1995-03-22,Female,5,5,130,imperial,Moderately Active,Beginner,1,RM100–RM150,Twice a week,1800,120,"Jaya Grocer,Cold Storage","Lose Weight,Eat Clean"
-3,Sample User 3,,1988-11-05,Male,6,0,185,imperial,Lightly Active,Advanced,4,RM250–RM350,Weekly,2200,140,"NSK,Giant,Mydin","Save Money,Meal Prep"
