@@ -1,34 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+@import '@fontsource-variable/inter';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  background: #FAF6EF;
-  font-family: 'Inter', sans-serif;
-  max-width: 390px;
-  margin: 0 auto;
-  min-height: 100vh;
-  overflow-x: hidden;
-  position: relative;
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-cream text-gs-brown antialiased;
+    font-family: 'Inter Variable', system-ui, sans-serif;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-gs-orange; }
+  input, select, textarea { font-size: 16px; } /* stops iOS zoom on focus */
 }
 
-/* Scrollbar hide for horizontal scroll */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+@layer utilities {
+  .pt-safe { padding-top: max(env(safe-area-inset-top), 1rem); }
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
 }
 
-/* Snap scroll for deal cards */
-.snap-x {
-  scroll-snap-type: x mandatory;
-}
-.snap-start {
-  scroll-snap-align: start;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

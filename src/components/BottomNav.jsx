@@ -1,52 +1,35 @@
-import { useNavigate } from 'react-router-dom'
-import { Home, BookOpen, Plus, Sparkles, Store } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { BookOpen, Home, Plus, Refrigerator, Sparkles } from 'lucide-react'
 
 const tabs = [
-  { id: 'discover', label: 'Discover', icon: Home, path: '/home' },
-  { id: 'recipes', label: 'Recipes', icon: BookOpen, path: '/recipes' },
-  { id: 'add', label: '', icon: Plus, path: '/add' },
-  { id: 'ask', label: 'Ask', icon: Sparkles, path: '/ask' },
-  { id: 'stores', label: 'Stores', icon: Store, path: '/stores' },
+  { label: 'Today', icon: Home, to: '/today' },
+  { label: 'Pantry', icon: Refrigerator, to: '/pantry' },
+  null,
+  { label: 'Recipes', icon: BookOpen, to: '/recipes' },
+  { label: 'Ask', icon: Sparkles, to: '/ask' },
 ]
 
-export default function BottomNav({ activeTab }) {
+export default function BottomNav() {
   const navigate = useNavigate()
-
   return (
-    <div className="fixed bottom-0 inset-x-0 bg-white border-t border-cream-dark flex justify-around items-center h-20 pb-4 z-50">
-      {tabs.map((tab) => {
-        const Icon = tab.icon
-        const isActive = activeTab === tab.id
-        const isAdd = tab.id === 'add'
-
-        if (isAdd) {
-          return (
-            <motion.button
-              key={tab.id}
-              whileTap={{ scale: 0.9 }}
-              onClick={() => navigate(tab.path)}
-              className="flex items-center justify-center w-12 h-12 rounded-full bg-gs-orange shadow-lg -mt-4"
-            >
-              <Icon size={24} className="text-white" />
-            </motion.button>
-          )
-        }
-
-        return (
-          <motion.button
-            key={tab.id}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => navigate(tab.path)}
-            className="flex flex-col items-center gap-0.5 pt-2"
-          >
-            <Icon size={20} className={isActive ? 'text-gs-orange' : 'text-gs-gray'} />
-            <span className={`text-[10px] font-medium ${isActive ? 'text-gs-orange' : 'text-gs-gray'}`}>
-              {tab.label}
-            </span>
-          </motion.button>
-        )
-      })}
-    </div>
+    <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[480px] border-t border-cream-dark bg-white/95 backdrop-blur">
+      <ul className="flex h-16 items-center justify-around">
+        {tabs.map((t) => t === null ? (
+          <li key="log">
+            <button onClick={() => navigate('/log')} aria-label="Log food"
+              className="-mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-gs-orange text-white shadow-lg">
+              <Plus size={26} />
+            </button>
+          </li>
+        ) : (
+          <li key={t.to}>
+            <NavLink to={t.to} className={({ isActive }) => `flex min-w-14 flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium ${isActive ? 'text-gs-orange' : 'text-gs-gray'}`}>
+              <t.icon size={22} aria-hidden />
+              {t.label}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }

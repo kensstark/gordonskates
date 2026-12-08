@@ -12,13 +12,13 @@ export default {
         "gs-brown-mid": "#3D1F12",
         "gs-green": "#2D5016",
         "gs-green-light": "#4A7A25",
-        "gs-gray": "#8A8076",
+        "gs-gray": "#6F665D",
         "gs-gray-light": "#C4BDB5",
         "gs-card": "#F0EBE3",
       },
       fontFamily: {
         serif: ["Georgia", "Times New Roman", "serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Inter Variable", "system-ui", "sans-serif"],
       },
       borderRadius: {
         "2xl": "1rem",

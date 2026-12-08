@@ -1,11 +1,12 @@
 import { Preferences } from '@capacitor/preferences'
 
+// Keys for local demo mode. With Supabase configured, only the auth session
+// is stored on the device.
 export const KEYS = {
-  USER_PROFILE:  'gs_user_profile',
-  KITCHEN:       'gs_kitchen',
-  MEAL_PLAN:     'gs_meal_plan',
-  CHAT_HISTORY:  'gs_chat_history',
-  ONBOARDED:     'gs_onboarded',
+  PROFILE: 'gs_profile',
+  PANTRY: 'gs_pantry',
+  LOGS: 'gs_food_logs',
+  SHOPPING: 'gs_shopping',
 }
 
 export async function get(key) {
@@ -18,21 +19,13 @@ export async function get(key) {
 }
 
 export async function set(key, value) {
-  try {
-    await Preferences.set({ key, value: JSON.stringify(value) })
-  } catch (e) {
-    console.warn('Storage set failed:', e)
-  }
+  await Preferences.set({ key, value: JSON.stringify(value) })
 }
 
 export async function remove(key) {
-  try {
-    await Preferences.remove({ key })
-  } catch {}
+  await Preferences.remove({ key })
 }
 
 export async function clearAll() {
-  try {
-    await Preferences.clear()
-  } catch {}
+  await Preferences.clear()
 }
